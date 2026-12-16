@@ -1,0 +1,18 @@
+name: CI
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: checkout du code
+        uses: actions/checkout@v6.1.0
+      - name: installer node
+        uses: actions/setup-node@v6.4.0
+      - name: installer les dépendances
+        run: npm ci
+      - name: faire les test
+        run: npm run test
