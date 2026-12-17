@@ -15,9 +15,9 @@ jobs:
       - name: installer les dépendances
         run: npm ci
       - name: lancer les tests
-        run: npm run test -- --run --reporter=json --outputFile=test-result.json
+        run: npm run test -- --json --outputFile=test-result.json
       - name: uploader les tests
         uses: actions/upload-artifact@v4
         with:
-          name: results-test-front
+          name: results-test-back
           path: test-result.json
