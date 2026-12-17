@@ -21,3 +21,15 @@ jobs:
         with:
           name: results-test-back
           path: test-result.json
+
+  create_pr:
+    runs-on: ubuntu-24.04
+    needs: test
+
+    steps:
+      - name: checkout du code
+        uses: actions/checkout@v6.1.0
+      - name: lancement de la pr
+        run: gh --base main --head ${{github.ref_name}} --title "pull resquest de develop" --body "les tests ont réussi" || true
+        env: 
+          GH_TOKEN: ${{secrets.GITHUB_TOKEN}}
