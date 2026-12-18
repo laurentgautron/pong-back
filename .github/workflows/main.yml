@@ -30,6 +30,6 @@ jobs:
       - name: checkout du code
         uses: actions/checkout@v6.1.0
       - name: lancement de la pr
-        run: gh --base main --head ${{github.ref_name}} --title "pull resquest de develop" --body "les tests ont réussi" || true
+        run: gh pr create --base main --head ${{github.ref_name}} --title "pull resquest de develop" --body "les tests ont réussi" || true
         env: 
           GH_TOKEN: ${{secrets.SECRET_DEVELOP}}
