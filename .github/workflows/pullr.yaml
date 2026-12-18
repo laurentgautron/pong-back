@@ -10,3 +10,5 @@ jobs:
     steps:
       - name: lancement de la pr
         run: gh workflow run success.yaml --ref main --repo laurentgautron/pong-infra
+        env:
+          GH_TOKEN: ${{ secrets.SECRET_DEVELOP }}
