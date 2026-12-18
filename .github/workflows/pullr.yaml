@@ -1,0 +1,12 @@
+name: deploy
+on:
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  deployement:
+    runs-on: ubuntu-latest
+    steps:
+      - name: lancement de la pr
+        run: gh workflow run success.yaml --ref main --repo laurentgautron/pong-infra
